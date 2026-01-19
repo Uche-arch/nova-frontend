@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOVA Project</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Mobile menu button -->
+    <button class="mobile-menu-btn" onclick="toggleMobileSidebar()">
+      ☰ Menu
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <h2 class="sidebar-title"><span class="h2">N</span>OVA</h2>
+      <nav>
+        <a href="#section1" onclick="closeSidebar()">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
+        <a href="#section2" onclick="closeSidebar()">
+          <i class="fa-solid fa-heart-pulse"></i> Wellness Tips
+        </a>
+        <a href="#section3" onclick="closeSidebar()">
+          <i class="fa-solid fa-robot"></i> Lexa AI
+        </a>
+        <a href="#section5" onclick="closeSidebar()">
+          <i class="fa-solid fa-triangle-exclamation"></i> Emergency Help
+        </a>
+        <a href="#section4" onclick="closeSidebar()">
+          <i class="fa-solid fa-apple-whole"></i> Nutrition
+        </a>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <section id="section1" class="section">
+        <h1><div class="h2" style="display: inline;">N</div>OVA AI</h1>
+        <p>
+          Your Smart Companion For Safety And Support
+        </p>
+      </section>
+
+      <section id="section2" class="section">
+        <h1>Wellness Tips</h1>
+        <div class="content-card" id="wellnessTip">
+          Daily Wellness Boost
+        </div>
+        <button class="btn" id="getTipBtn">Get Tip</button>
+      </section>
+
+      <section id="section3" class="section">
+        <h1>Lexa AI</h1>
+        <p>AI symptom checker placeholder.</p>
+      </section>
+
+      <section id="section5" class="section">
+        <h1>Emergency Situations</h1>
+        <div id="emergencySituation"></div>
+        <button id="getEmergencyBtn">Show Emergency Help</button>
+      </section>
+
+      <section id="section4" class="section">
+        <h1>Nutrition</h1>
+        <p>Nutrition content goes here.</p>
+      </section>
+    </div>
+
+    <script>
+      const wellnessTips = [
+        "Drink 2L of water daily to stay hydrated.",
+        "Stretch for 5 minutes every morning.",
+        "Take a short walk after meals to improve digestion.",
+        "Eat more leafy greens for better health.",
+        "Sleep at least 7-8 hours a night.",
+        "Practice deep breathing for 2 minutes to reduce stress.",
+        "Limit screen time before bed for better sleep.",
+        "Smile more — it boosts your mood instantly.",
+        "Write down 3 things you’re grateful for today.",
+        "Stand up and stretch every 30 minutes if sitting long.",
+        "Replace one soda with water today.",
+        "Listen to calming music while working.",
+        "Practice good posture — it boosts energy and confidence.",
+        "Take a 10-minute break to relax your mind.",
+        "Spend at least 10 minutes outdoors daily.",
+        "Do 20 jumping jacks to re-energize yourself.",
+        "Eat a fruit instead of candy today.",
+        "Practice mindful eating — chew slowly and enjoy.",
+        "Try journaling your thoughts before bed.",
+        "Take 5 deep breaths right now — reset your mind.",
+      ];
+
+      const emergencySituations = [
+        {
+          title: "Choking (Adult)",
+          action:
+            "Perform the Heimlich maneuver: Stand behind the person, wrap your arms around their waist, and thrust inward and upward until the airway is clear. Call emergency services if not resolved.",
+        },
+        {
+          title: "Severe Bleeding",
+          action:
+            "Apply firm pressure on the wound with a clean cloth. Do not remove the cloth if blood soaks through, add another layer. Seek medical help immediately.",
+        },
+        {
+          title: "Heart Attack",
+          action:
+            "Call emergency services immediately. Help the person sit down, loosen tight clothing, and if available, give aspirin. If unconscious, start CPR if trained.",
+        },
+        {
+          title: "Burns",
+          action:
+            "Cool the burn under running water for at least 10 minutes. Do not apply oils or butter. Cover with clean cloth or cling film. Seek medical attention if severe.",
+        },
+        {
+          title: "Seizure",
+          action:
+            "Do not restrain the person. Clear the area of sharp objects, place something soft under their head, and roll them on their side. Call for medical help if it lasts longer than 5 minutes.",
+        },
+        {
+          title: "Poisoning",
+          action:
+            "Call emergency services or poison control immediately. Do not induce vomiting unless told to. Keep the poison container for reference.",
+        },
+        {
+          title: "Stroke",
+          action:
+            "Remember FAST: Face drooping, Arm weakness, Speech difficulty, Time to call emergency immediately.",
+        },
+        {
+          title: "Heatstroke",
+          action:
+            "Move the person to a cool place, remove excess clothing, and apply cool wet cloths. Offer small sips of water if conscious. Seek medical attention immediately.",
+        },
+        {
+          title: "Asthma Attack",
+          action:
+            "Help the person use their inhaler. Keep them calm and sitting upright. If symptoms don’t improve, call emergency services.",
+        },
+      ];
+
+      const sidebar = document.getElementById("sidebar");
+      const wellnessTipDiv = document.getElementById("wellnessTip");
+      const getTipBtn = document.getElementById("getTipBtn");
+
+      function toggleMobileSidebar() {
+        sidebar.classList.toggle("active");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("active");
+      }
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll(".sidebar a").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute("href").substring(1);
+          const target = document.getElementById(targetId);
+          target.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      let availableTips = [...wellnessTips]; // copy so we can remove as shown
+
+      getTipBtn.addEventListener("click", () => {
+        if (availableTips.length === 0) {
+          wellnessTipDiv.innerHTML =
+            "🎉 You’ve seen all tips! Come back tomorrow.";
+          return;
+        }
+
+        // pick a random tip
+        const randomIndex = Math.floor(Math.random() * availableTips.length);
+        const tip = availableTips[randomIndex];
+
+        // remove it so it won’t repeat
+        availableTips.splice(randomIndex, 1);
+
+        // show with animation
+        wellnessTipDiv.innerHTML = "";
+        const tipEl = document.createElement("p");
+        tipEl.innerText = tip;
+        tipEl.classList.add("fade-in");
+        wellnessTipDiv.appendChild(tipEl);
+      });
+
+      const emergencyDiv = document.getElementById("emergencySituation");
+      const getEmergencyBtn = document.getElementById("getEmergencyBtn");
+
+      let availableEmergencies = [...emergencySituations];
+
+      getEmergencyBtn.addEventListener("click", () => {
+        if (availableEmergencies.length === 0) {
+          emergencyDiv.innerHTML = "✅ You’ve seen all emergency guides.";
+          return;
+        }
+
+        const randomIndex = Math.floor(
+          Math.random() * availableEmergencies.length
+        );
+        const emergency = availableEmergencies[randomIndex];
+        availableEmergencies.splice(randomIndex, 1);
+
+        emergencyDiv.innerHTML = `
+    <div class="fade-in">
+      <h3> ${emergency.title}</h3>
+      <p>${emergency.action}</p>
+    </div>
+  `;
+      });
+    </script>
+  </body>
+</html>
